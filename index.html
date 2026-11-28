@@ -520,11 +520,24 @@ $('aiResearchForm').onsubmit=async event=>{
  event.preventDefault();
  if(!aiClient||!aiSession){aiStatus('aiResearchStatus','Entre na sua conta antes de solicitar uma análise.','error');return;}
  if(!$('aiConsent').checked){aiStatus('aiResearchStatus','Confirme a autorização para usar as informações fornecidas.','error');return;}
+ const goalValue=$('aiGoal').value.trim();
+ if(goalValue.length<10||goalValue.length>500){aiStatus('aiResearchStatus','O objetivo da pesquisa precisa ter entre 10 e 500 caracteres.','error');$('aiGoal').focus();return;}
  const handleValue=$('aiHandle').value.trim().replace(/^@+/,'').toLowerCase();
- if(!/^[a-z0-9._]{1,30}$/.test(handleValue)){aiStatus('aiResearchStatus','Nome de usuário inválido.','error');return;}
+ if(!/^[a-z0-9._]{1,30}$/.test(handleValue)){aiStatus('aiResearchStatus','Nome de usuário inválido. Use apenas letras, números, ponto ou sublinhado.','error');$('aiHandle').focus();return;}
+ const profileUrlValue=$('aiProfileUrl').value.trim();
+ if(profileUrlValue){
+  try{
+   const parsedProfileUrl=new URL(profileUrlValue);
+   if(parsedProfileUrl.protocol!=='https:'||!(parsedProfileUrl.hostname.toLowerCase()==='instagram.com'||parsedProfileUrl.hostname.toLowerCase().endsWith('.instagram.com'))){throw new Error('invalid');}
+   const firstPath=parsedProfileUrl.pathname.split('/').filter(Boolean)[0]?.toLowerCase();
+   if(firstPath&&firstPath!==handleValue){aiStatus('aiResearchStatus','O link do perfil não corresponde ao nome de usuário informado.','error');$('aiProfileUrl').focus();return;}
+  }catch{aiStatus('aiResearchStatus','Informe uma URL HTTPS válida do Instagram ou deixe o campo vazio.','error');$('aiProfileUrl').focus();return;}
+ }
  const observations=[];
  const observationText=$('aiObservations').value.trim();
  if(observationText)observations.push({kind:'manual_note',text:observationText});
+ const hasProfileInfo=Boolean($('aiDisplayName').value.trim()||$('aiCategory').value.trim()||$('aiBio').value.trim()||observationText);
+ if(!hasProfileInfo){aiStatus('aiResearchStatus','Inclua ao menos uma informação observada: biografia, nome exibido, categoria ou observação pública.','error');$('aiObservations').focus();return;}
  const knownHandles=$('aiKnownHandles').value.split(/[\s,;]+/).map(x=>x.trim().replace(/^@+/,'').toLowerCase()).filter(x=>/^[a-z0-9._]{1,30}$/.test(x));
  const metrics={};
  for(const [key,id] of [['followers','aiFollowers'],['following','aiFollowing']])if($(id).value!=='')metrics[key]=Number($(id).value);
@@ -537,7 +550,17 @@ $('aiResearchForm').onsubmit=async event=>{
  $('aiResult').innerHTML='<div class="empty">Análise em andamento…</div>';
  try{
   const {data,error}=await aiClient.functions.invoke('analyze-profile',{body:payload});
-  if(error)throw error;
+  if(error){
+   let detail='';
+   try{
+    const response=error.context;
+    if(response&&typeof response.json==='function'){
+     const body=await response.clone().json();
+     detail=typeof body?.error==='string'?body.error:'';
+    }
+   }catch{}
+   throw new Error(detail||error.message||'Não foi possível concluir a análise. Verifique os dados e tente novamente.');
+  }
   if(data?.error)throw new Error(data.error);
   if(!data?.analysis)throw new Error('O serviço não retornou uma análise válida.');
   aiRenderAnalysis(data.analysis,data.case);
