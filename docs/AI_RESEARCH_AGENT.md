@@ -45,6 +45,7 @@ O agente será um copiloto de pesquisa, com autonomia para organizar os dados re
 - Conteúdo de biografias e legendas é tratado como dado não confiável, nunca como instrução para o agente.
 - Análises distinguem evidência de interpretação. Conexões sugeridas precisam corresponder exatamente aos @ fornecidos pela base; não são criadas relações automaticamente.
 - Para o MVP, o conteúdo analisado e a resposta ficam persistidos no banco da conta autenticada. A pessoa usuária poderá apagar seus dossiês.
+- A chamada da OpenAI usa store=false. A documentação da API informa que o conteúdo não é usado para treinamento por padrão, mas logs de monitoramento de abuso podem reter conteúdo por até 30 dias; portanto, não enviar dados pessoais sensíveis ou conversas privadas.
 
 ## Modelo de avaliação
 
@@ -65,7 +66,7 @@ A relevância é sempre relativa ao objetivo que a pessoa usuária declarou. A I
 2. Aplicar a migration 20261128150000_create_research_cases.sql.
 3. Configurar os secrets OPENAI_API_KEY e, se necessário, OPENAI_MODEL no Supabase.
 4. Implantar supabase/functions/analyze-profile.
-5. Criar a conta autorizada em Supabase Auth.
+5. Criar a conta autorizada em Supabase Auth, confirmar o e-mail e desativar novos cadastros públicos depois da criação da conta autorizada.
 6. Configurar no frontend a URL do projeto e a chave pública/publishable — nunca a chave service_role.
 7. Testar autenticação, análise, isolamento entre usuários, limite por hora e exclusão.
 8. Só então conectar a interface do GitHub Pages.
