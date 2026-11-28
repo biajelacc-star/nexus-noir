@@ -481,7 +481,7 @@ function aiSetAuth(session){
  $('aiUserEmail').textContent=aiSession?.user?.email||'Conta autenticada';
  $('aiEngineStatus').textContent=aiSession?'Gemini · conectado':'Gemini · requer login';
  $('aiEngineStatus').className=aiSession?'tag':'tag warn';
- if(aiSession){aiStatus('aiAuthStatus','Sessão ativa. Os dossiês ficam vinculados à sua conta.','success');aiLoadHistory();}
+ if(aiSession){aiStatus('aiAuthStatus','Sessão ativa. Os dossiês ficam vinculados à sua conta.','success');setTimeout(()=>aiLoadHistory(),0);}
  else {aiStatus('aiAuthStatus','Entre ou crie uma conta para usar o agente.');$('aiHistory').innerHTML='<div class="empty">Entre para consultar seu histórico privado.</div>';}
 }
 async function aiLoadHistory(){
