@@ -1,0 +1,50 @@
+# Supabase — preparação do agente de IA
+
+## 1. Banco de dados
+
+No painel Supabase, abra **SQL Editor** e execute o conteúdo de:
+
+    migrations/20261128150000_create_research_cases.sql
+
+A tabela já tem Row Level Security (RLS) e políticas por usuário autenticado.
+
+## 2. Secrets da função
+
+Em **Project Settings → Edge Functions → Secrets**, configure:
+
+- OPENAI_API_KEY: chave da API da OpenAI.
+- OPENAI_MODEL: opcional; modelo Responses API com suporte a Structured Outputs. O padrão do código é gpt-6.2-astra.
+
+Não coloque esses valores no GitHub nem no JavaScript do site. Não compartilhe a chave da OpenAI nem a chave service_role.
+
+## 3. Implantação
+
+Com Supabase CLI instalado e autenticado:
+
+    supabase link --project-ref SEU_PROJECT_REF
+    supabase db push
+    supabase secrets set OPENAI_API_KEY=sua_chave
+    supabase secrets set OPENAI_MODEL=gpt-6.2-astra
+    supabase functions deploy analyze-profile
+
+O valor real da chave deve ser digitado localmente no terminal ou inserido no painel do Supabase, nunca commitado.
+
+## 4. Autenticação
+
+Crie no Supabase Auth apenas a conta autorizada para usar este protótipo. A função exige JWT válido. Antes de liberar a interface, testar login, expiração de sessão, logout e recuperação de acesso.
+
+## 5. Frontend
+
+A interface pública ainda não está conectada nesta etapa. Quando o projeto Supabase estiver criado, a próxima alteração acrescentará login, configuração pública de URL/chave e formulário de pesquisa. A chave pública/publishable pode estar no frontend; a chave service_role nunca pode.
+
+## 6. Testes mínimos
+
+- Sem JWT: resposta 401.
+- JWT expirado: resposta 401.
+- URL fora de instagram.com: rejeição.
+- Texto acima do limite: rejeição.
+- Sem conteúdo observado: rejeição.
+- 13ª análise em uma hora: resposta 429.
+- Usuário A não consegue ler os dossiês do usuário B (RLS).
+- A resposta contém evidências que apontam para observações existentes.
+- A IA não consegue inserir @ inexistentes entre as correspondências.
