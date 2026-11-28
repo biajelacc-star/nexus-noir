@@ -238,18 +238,13 @@ Deno.serve(async (request) => {
       return json({ error: error instanceof Error ? error.message : "Dados inválidos." }, 422, origin);
     }
 
-    const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    const { count, error: countError } = await supabase
-      .from("research_cases")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", userData.user.id)
-      .gte("created_at", since);
+    const { data: requestCount, error: rateLimitError } = await supabase.rpc("consume_research_rate_limit");
 
-    if (countError) {
-      console.error("Rate-limit lookup failed:", countError.message);
+    if (rateLimitError || typeof requestCount !== "number") {
+      console.error("Rate-limit check failed:", rateLimitError?.message ?? "invalid counter");
       return json({ error: "Não foi possível verificar o limite de análises." }, 500, origin);
     }
-    if ((count ?? 0) >= 12) {
+    if (requestCount > 12) {
       return json({ error: "Limite temporário atingido: até 12 análises por hora nesta versão." }, 429, origin);
     }
 
