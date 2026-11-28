@@ -10,7 +10,7 @@ O agente será um copiloto de pesquisa, com autonomia para organizar os dados re
 - **Supabase Auth:** autenticação do espaço privado.
 - **Supabase Postgres:** armazenamento persistente e isolado por usuário.
 - **Supabase Edge Function analyze-profile:** valida a sessão, limita uso, chama o Gemini e salva a análise.
-- **Gemini Developer API:** analisa apenas as informações que a pessoa usuária submete, devolvendo uma estrutura JSON validável.
+- **Gemini Interactions API:** analisa apenas as informações que a pessoa usuária submete, devolvendo uma estrutura JSON validável.
 - **Make:** integração opcional na fase seguinte para automações. Não é o banco de dados nem o local de armazenamento de chaves da OpenAI.
 
 ## Escopo do primeiro MVP
@@ -64,14 +64,14 @@ A relevância é sempre relativa ao objetivo que a pessoa usuária declarou. A I
 
 1. Criar um projeto Supabase.
 2. Aplicar a migration 20261128150000_create_research_cases.sql.
-3. Configurar os secrets GEMINI_API_KEY e, opcionalmente, GEMINI_MODEL no Supabase. O padrão inicial é gemini-2.5-flash-lite.
+3. Configurar os secrets GEMINI_API_KEY e, opcionalmente, GEMINI_MODEL no Supabase. O padrão inicial é gemini-3.5-flash-lite.
 4. Implantar supabase/functions/analyze-profile.
 5. Criar a conta autorizada em Supabase Auth, confirmar o e-mail e desativar novos cadastros públicos depois da criação da conta autorizada.
 6. Configurar no frontend a URL do projeto e a chave pública/publishable — nunca a chave service_role.
 7. Testar autenticação, análise, isolamento entre usuários, limite por hora e exclusão.
 8. Só então conectar a interface do GitHub Pages.
 
-A Gemini API tem limites e condições próprios; o modelo gemini-2.5-flash-lite consta com nível gratuito sujeito a limites de uso. Consulte a página oficial de preços antes de ativar.
+A Gemini API tem limites e condições próprios; o modelo gemini-3.5-flash-lite consta com nível gratuito sujeito a limites de uso. Consulte a página oficial de preços antes de ativar.
 
 ## Make: fase complementar
 
