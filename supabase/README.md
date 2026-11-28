@@ -13,7 +13,7 @@ A migration cria os dossiês com Row Level Security (RLS), políticas por usuár
 Em **Project Settings → Edge Functions → Secrets**, configure:
 
 - GEMINI_API_KEY: chave da Gemini API.
-- GEMINI_MODEL: opcional; modelo Gemini compatível com saída estruturada. O padrão do código é gemini-3.5-flash-lite.
+- GEMINI_MODEL: opcional; modelo Gemini compatível com saída estruturada. O padrão do código é `gemini-3.5-flash-lite`.
 
 Não coloque esses valores no GitHub nem no JavaScript do site. Não compartilhe a chave do Gemini nem a chave service_role.
 
@@ -34,7 +34,7 @@ Crie no Supabase Auth apenas a conta autorizada para usar este protótipo. A fun
 
 ## 5. Frontend
 
-A interface pública ainda não está conectada nesta etapa. Quando o projeto Supabase estiver criado, a próxima alteração acrescentará login, configuração pública de URL/chave e formulário de pesquisa. A chave pública/publishable pode estar no frontend; a chave service_role nunca pode.
+A branch `nexus-noir-v3-ai-foundation` já contém a área de pesquisa com login, formulário Gemini e histórico de dossiês. A versão estável publicada não foi alterada. O cliente usa apenas a URL do projeto e a chave publishable. Configure em Authentication → URL Configuration o Site URL e a Redirect URL `https://biajelacc-star.github.io/nexus-noir/` (ou o endereço real de publicação). A chave service_role e a GEMINI_API_KEY nunca podem estar no frontend.
 
 ## 6. Testes mínimos
 
