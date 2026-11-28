@@ -9,8 +9,8 @@ O agente será um copiloto de pesquisa, com autonomia para organizar os dados re
 - **GitHub Pages:** interface estática existente. Continua sem guardar segredos.
 - **Supabase Auth:** autenticação do espaço privado.
 - **Supabase Postgres:** armazenamento persistente e isolado por usuário.
-- **Supabase Edge Function analyze-profile:** valida a sessão, limita uso, chama a OpenAI e salva a análise.
-- **OpenAI Responses API:** analisa apenas as informações que a pessoa usuária submete, devolvendo uma estrutura JSON validável.
+- **Supabase Edge Function analyze-profile:** valida a sessão, limita uso, chama o Gemini e salva a análise.
+- **Gemini Developer API:** analisa apenas as informações que a pessoa usuária submete, devolvendo uma estrutura JSON validável.
 - **Make:** integração opcional na fase seguinte para automações. Não é o banco de dados nem o local de armazenamento de chaves da OpenAI.
 
 ## Escopo do primeiro MVP
@@ -35,8 +35,8 @@ O agente será um copiloto de pesquisa, com autonomia para organizar os dados re
 
 ## Segurança e privacidade
 
-- A chave da OpenAI fica exclusivamente nos secrets do Supabase.
-- Nunca publicar OPENAI_API_KEY, service_role ou segredo de webhook no HTML, JavaScript, GitHub ou navegador.
+- A chave do Gemini fica exclusivamente nos secrets do Supabase.
+- Nunca publicar GEMINI_API_KEY, service_role ou segredo de webhook no HTML, JavaScript, GitHub ou navegador.
 - O navegador usa apenas a URL do projeto e a chave pública/publishable do Supabase, protegidas por autenticação e RLS.
 - Cada registro tem user_id; políticas RLS permitem que cada pessoa leia, crie, altere e remova apenas os próprios casos.
 - A função exige JWT válido, valida os campos e limita o uso inicial a 12 análises por hora por usuário, com contador atômico no banco para evitar ultrapassagem por solicitações simultâneas.
@@ -45,7 +45,7 @@ O agente será um copiloto de pesquisa, com autonomia para organizar os dados re
 - Conteúdo de biografias e legendas é tratado como dado não confiável, nunca como instrução para o agente.
 - Análises distinguem evidência de interpretação. Conexões sugeridas precisam corresponder exatamente aos @ fornecidos pela base; não são criadas relações automaticamente.
 - Para o MVP, o conteúdo analisado e a resposta ficam persistidos no banco da conta autenticada. A pessoa usuária poderá apagar seus dossiês.
-- A chamada da OpenAI usa store=false. A documentação da API informa que o conteúdo não é usado para treinamento por padrão, mas logs de monitoramento de abuso podem reter conteúdo por até 30 dias; portanto, não enviar dados pessoais sensíveis ou conversas privadas.
+- No nível gratuito da Gemini API, o Google informa que os dados podem ser usados para melhorar os produtos. Não envie dados pessoais sensíveis, conversas privadas ou informações que não tenham sido autorizadas para esta finalidade. Consulte as condições vigentes do nível escolhido antes de usar dados reais.
 
 ## Modelo de avaliação
 
@@ -64,14 +64,14 @@ A relevância é sempre relativa ao objetivo que a pessoa usuária declarou. A I
 
 1. Criar um projeto Supabase.
 2. Aplicar a migration 20261128150000_create_research_cases.sql.
-3. Configurar os secrets OPENAI_API_KEY e, se necessário, OPENAI_MODEL no Supabase.
+3. Configurar os secrets GEMINI_API_KEY e, opcionalmente, GEMINI_MODEL no Supabase. O padrão inicial é gemini-2.5-flash-lite.
 4. Implantar supabase/functions/analyze-profile.
 5. Criar a conta autorizada em Supabase Auth, confirmar o e-mail e desativar novos cadastros públicos depois da criação da conta autorizada.
 6. Configurar no frontend a URL do projeto e a chave pública/publishable — nunca a chave service_role.
 7. Testar autenticação, análise, isolamento entre usuários, limite por hora e exclusão.
 8. Só então conectar a interface do GitHub Pages.
 
-A configuração de API da OpenAI é separada da assinatura ChatGPT e pode gerar cobrança de API.
+A Gemini API tem limites e condições próprios; o modelo gemini-2.5-flash-lite consta com nível gratuito sujeito a limites de uso. Consulte a página oficial de preços antes de ativar.
 
 ## Make: fase complementar
 
