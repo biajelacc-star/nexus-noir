@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#301a20"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NEXUS NOIR"><link rel="apple-touch-icon" href="./icon-192.png"><title>NEXUS NOIR 2.9 — Connection Intelligence</title>
+<meta name="theme-color" content="#301a20"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NEXUS NOIR"><link rel="apple-touch-icon" href="./icon-192.png"><title>NEXUS NOIR 3.0 — Agente de pesquisa</title>
 <style>
 :root{color-scheme:light;--app-bg:#f5f0ed;--surface:#fffdfb;--surface-soft:#faf5f2;--surface-muted:#f3e9e5;--ink:#382b2a;--muted:#8e7e79;--line:#e9ddd8;--wine:#922f43;--wine-2:#a94355;--wine-dark:#301a20;--wine-soft:#f7e9e9;--sand:#c69a86;--ok:#6e8d72;--warn:#ae7b42;--bad:#b84c58;--focus:#b85b68;--shadow:0 12px 32px rgba(71,42,38,.055);--shadow-hover:0 16px 36px rgba(71,42,38,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--app-bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--wine);text-underline-offset:3px}
@@ -28,7 +28,28 @@ main{width:100%;max-width:1680px;min-width:0;padding:30px clamp(20px,3.7vw,56px)
 @media(max-width:680px){main{padding:18px 13px 32px}.top{display:block;padding-bottom:15px;margin-bottom:20px}.top-actions{justify-content:flex-start;align-items:stretch;margin-top:14px;width:100%;max-width:100%;min-width:0}.global-search{flex:1 1 100%;width:100%;min-width:0;max-width:100%}.top-context{min-width:0;width:100%}.top-status{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{grid-template-columns:36px minmax(0,1fr);gap:9px;padding:12px;border-radius:12px}.metric-icon{width:35px;height:35px;border-radius:10px}.metric strong{font-size:28px}.metric label{font-size:8px}.metric-sub{font-size:8px}.dashboard-intro{align-items:flex-start;flex-direction:column}.dashboard-grid{grid-template-columns:1fr;gap:12px}.card{padding:16px;border-radius:13px}.card h3{font-size:19px}.dashboard-main,.dashboard-aside{gap:12px}.row,.history-results,.change-grid{grid-template-columns:1fr}.network-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.network-stat{padding:9px}.network-stat strong{font-size:20px}.profile-detail .detail-grid{grid-template-columns:1fr}#analysis,#settings{grid-template-columns:1fr}#analysis>.card,#settings>.card{grid-column:1}#lists>.card:nth-child(2),#lists>.card:nth-child(3){display:block;width:100%;margin-left:0}#lists>.card:nth-child(2){margin-bottom:15px}.source-grid,.integration-grid{grid-template-columns:1fr}.preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.graph{height:330px}.graph-tools select,.graph-tools input{max-width:none;flex:1 1 40%}.activity-actions{white-space:normal}.btn{min-height:36px}.foot{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-</style><script src="https://cdnjs.cloudflare.com/ajax/libs/sigma.js/4.0.6/sigma.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+/* NEXUS NOIR cloud research workspace */
+.ai-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:15px;align-items:start}
+.ai-auth{padding:17px;border:1px solid #eadbd5;border-radius:13px;background:linear-gradient(145deg,#fffdfb,#fbf2ef)}
+.ai-auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ai-auth>p{margin:0 0 12px;line-height:1.6}.checkboxline{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:#76645e;font-size:10px;line-height:1.5}.checkboxline input{margin-top:2px;accent-color:#922f43;flex:0 0 auto}
+.ai-account{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #e9ddd8;border-radius:10px;background:#fffaf8}
+.ai-result{display:grid;gap:12px}
+.ai-result-block{padding:13px;border:1px solid #eee3de;border-radius:11px;background:#fffaf8}
+.ai-result-block h4{margin:0 0 7px;font:16px Georgia;color:#543b39}
+.ai-result-block p{margin:0;color:#76645e;font-size:11px;line-height:1.65;white-space:pre-wrap}
+.ai-result-block ul{margin:6px 0 0;padding-left:18px;color:#76645e;font-size:11px}
+.ai-evidence{padding:10px 0;border-bottom:1px solid #eee3de;font-size:10px;color:#76645e}
+.ai-evidence:last-child{border:0;padding-bottom:0}
+.ai-fit{display:inline-flex;padding:5px 9px;border-radius:30px;background:#f7e9e8;color:#8f3044;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.ai-history-item{display:grid;gap:5px;padding:11px 12px;border:1px solid #eee3de;border-radius:10px;background:#fffaf8}
+.ai-history-item strong{font-size:11px;color:#543b39}
+.ai-history-item span{font-size:9px;color:#95847d}
+.ai-status{min-height:18px;font-size:10px;color:#8b7770}
+.ai-status.error{color:#a53b4a}.ai-status.success{color:#5f7e62}
+@media(max-width:900px){.ai-layout{grid-template-columns:1fr}}
+@media(max-width:680px){.ai-auth-grid{grid-template-columns:1fr}.ai-account{align-items:flex-start;flex-direction:column}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/sigma.js/4.0.6/sigma.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/graphology/0.26.0/graphology.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body><div class="app">
@@ -40,6 +61,7 @@ main{width:100%;max-width:1680px;min-width:0;padding:30px clamp(20px,3.7vw,56px)
  <div class="sidebar-caption">Workspace</div>
  <nav class="nav" aria-label="Navegação principal">
   <button class="active" data-v="home"><span class="nav-icon"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-label">Visão geral</span><span class="nav-shortcut">01</span></button>
+  <button data-v="research-ai"><span class="nav-icon"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></span><span class="nav-label">Agente de pesquisa</span><span class="nav-shortcut">IA</span></button>
   <button data-v="profiles"><span class="nav-icon"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nav-label">Perfis</span><span class="nav-shortcut">02</span></button>
   <button data-v="lists"><span class="nav-icon"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg></span><span class="nav-label">Listas importadas</span><span class="nav-shortcut">03</span></button>
   <button data-v="analysis"><span class="nav-icon"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg></span><span class="nav-label">Análises</span><span class="nav-shortcut">04</span></button>
@@ -146,7 +168,60 @@ main{width:100%;max-width:1680px;min-width:0;padding:30px clamp(20px,3.7vw,56px)
 <div class="card"><h3>Privacidade e armazenamento</h3><p class="muted small">Os dados ficam no armazenamento local do navegador neste dispositivo. Limpar os dados do Safari pode apagá-los. Guarde backups regularmente. Nenhuma senha do Instagram é solicitada ou armazenada.</p><button class="btn danger" id="reset">Apagar todos os dados locais</button></div>
 <div class="card"><h3>Sobre a automação</h3><p class="muted small">Esta versão automatiza o tratamento, cruzamento e análise de arquivos autorizados. Não navega pelo Instagram nem coleta listas de terceiros. Uma extensão para Safari exigiria um aplicativo iOS próprio, assinatura, instalação e validação no iPad; não está incluída nesta versão.</p></div></section>
 
- <div class="foot">NEXUS NOIR · Interface 2.9 · Dados neste dispositivo</div>
+<section id="research-ai" class="view">
+ <div class="card">
+  <div class="cardhead"><div><div class="section-kicker">NEXUS NOIR · Inteligência de pesquisa</div><h3>Agente de pesquisa</h3><p class="card-subtitle">Análise assistida de evidências públicas ou informações fornecidas por você.</p></div><span class="tag warn" id="aiEngineStatus">Gemini · requer login</span></div>
+  <div class="notice"><span aria-hidden="true">ⓘ</span><div><strong>Limites de uso e privacidade.</strong> O agente não acessa o Instagram, não coleta perfis automaticamente e não lê mensagens privadas. Analisa somente o conteúdo que você inserir. Não envie dados sensíveis, informações privadas ou conteúdo sem autorização. O nível gratuito do Gemini pode usar dados enviados para melhoria dos produtos.</div></div>
+  <div class="ai-auth" style="margin-top:14px">
+   <div class="cardhead"><div><div class="section-kicker">Conta segura</div><h3 style="font-size:18px">Acesse seu espaço de pesquisa</h3></div></div>
+   <div id="aiSignedOut">
+    <p class="muted small">Use “Criar conta” apenas para o primeiro cadastro autorizado. Após confirmar seu e-mail e entrar, desative novos cadastros em Authentication → Settings no Supabase.</p>
+    <div class="ai-auth-grid">
+     <div class="field"><label for="aiEmail">E-mail</label><input id="aiEmail" type="email" autocomplete="email" placeholder="seu@email.com"></div>
+     <div class="field"><label for="aiPassword">Senha</label><input id="aiPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo de 8 caracteres"></div>
+    </div>
+    <div class="toolbar"><button class="btn" id="aiSignIn" type="button">Entrar</button><button class="btn secondary" id="aiSignUp" type="button">Criar conta</button></div>
+   </div>
+   <div id="aiSignedIn" class="hidden"><div class="ai-account"><div><strong id="aiUserEmail"></strong><div class="tiny">Sessão autenticada · histórico privado</div></div><button class="btn secondary" id="aiSignOut" type="button">Sair</button></div></div>
+   <div class="ai-status" id="aiAuthStatus" role="status" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="ai-layout">
+  <div class="card">
+   <div class="cardhead"><div><div class="section-kicker">Novo dossiê</div><h3>Analisar perfil</h3></div><span class="tag">Até 12 análises/hora</span></div>
+   <form id="aiResearchForm">
+    <div class="field"><label for="aiGoal">Objetivo da pesquisa *</label><textarea id="aiGoal" required minlength="10" maxlength="500" placeholder="Ex.: identificar afinidade temática entre perfis que publicam sobre moda independente e sustentabilidade."></textarea></div>
+    <div class="row">
+     <div class="field"><label for="aiHandle">Usuário do Instagram *</label><input id="aiHandle" required maxlength="30" placeholder="@nome_do_perfil"></div>
+     <div class="field"><label for="aiProfileUrl">Link do perfil</label><input id="aiProfileUrl" type="url" placeholder="https://www.instagram.com/perfil/"></div>
+    </div>
+    <div class="row">
+     <div class="field"><label for="aiDisplayName">Nome exibido</label><input id="aiDisplayName" maxlength="120" placeholder="Nome público do perfil"></div>
+     <div class="field"><label for="aiCategory">Categoria declarada</label><input id="aiCategory" maxlength="120" placeholder="Ex.: marca autoral, artista"></div>
+    </div>
+    <div class="field"><label for="aiBio">Biografia pública observada</label><textarea id="aiBio" maxlength="1500" placeholder="Cole apenas a bio pública que você observou."></textarea></div>
+    <div class="row">
+     <div class="field"><label for="aiFollowers">Seguidores</label><input id="aiFollowers" type="number" min="0" max="1000000000" placeholder="Opcional"></div>
+     <div class="field"><label for="aiFollowing">Seguindo</label><input id="aiFollowing" type="number" min="0" max="1000000000" placeholder="Opcional"></div>
+    </div>
+    <div class="field"><label for="aiObservations">Observações / legendas públicas</label><textarea id="aiObservations" maxlength="2500" placeholder="Descreva fatos observáveis, temas de publicações ou legendas públicas. Não inclua conversas privadas."></textarea></div>
+    <div class="field"><label for="aiKnownHandles">Perfis de referência já cadastrados (opcional)</label><textarea id="aiKnownHandles" maxlength="3000" placeholder="@perfil1, @perfil2 — a IA só poderá sugerir correspondências exatas desta lista."></textarea></div>
+    <label class="checkboxline"><input type="checkbox" id="aiConsent" required><span>Confirmo que tenho autorização para usar as informações fornecidas e que não estou enviando dados privados ou sensíveis.</span></label>
+    <div class="toolbar"><button class="btn" id="aiAnalyze" type="submit">Analisar com Gemini</button><button class="btn secondary" id="aiClear" type="reset">Limpar formulário</button></div>
+    <div class="ai-status" id="aiResearchStatus" role="status" aria-live="polite"></div>
+   </form>
+  </div>
+  <div class="card">
+   <div class="cardhead"><div><div class="section-kicker">Resultado</div><h3>Análise do agente</h3></div></div>
+   <div id="aiResult" class="ai-result"><div class="empty">O resultado aparecerá aqui após uma análise concluída.</div></div>
+   <div class="topline"></div>
+   <div class="cardhead"><div><div class="section-kicker">Conta autenticada</div><h3>Histórico de dossiês</h3></div><button class="btn ghost" id="aiRefreshHistory" type="button">Atualizar</button></div>
+   <div id="aiHistory" class="list"><div class="empty">Entre para consultar seu histórico privado.</div></div>
+  </div>
+ </div>
+</section>
+
+ <div class="foot">NEXUS NOIR · Interface 3.0 · Dados locais + dossiês privados</div>
 </main></div>
 <script>
 'use strict';
@@ -179,7 +254,7 @@ $('sourceForm').onsubmit=e=>{e.preventDefault();const name=$('sourceName').value
 
 function addProfile(raw,name='',note=''){let h=clean(raw);if(!/^[a-z0-9._]{1,30}$/i.test(h))throw Error('Nome de usuário inválido. Use de 1 a 30 caracteres: letras, números, ponto ou sublinhado.');let old=db.profiles.find(p=>clean(p.handle)===h);if(old){if(name&&!old.name)old.name=String(name);if(note&&!old.note)old.note=String(note);return old}let p={id:uid(),handle:'@'+h,name:String(name||''),note:String(note||''),created:new Date().toISOString()};db.profiles.push(p);return p}
 function fill(id,selected){let el=$(id);if(!el)return;let prior=selected||el.value;el.innerHTML=db.profiles.map(p=>`<option value="${p.id}">${esc(p.handle)}</option>`).join('');if(db.profiles.some(p=>p.id===prior))el.value=prior}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===id));let t={home:['Visão geral','Organize evidências e descubra relações verificáveis.'],profiles:['Perfis','Contas incluídas na investigação.'],lists:['Listas importadas','Importe arquivos autorizados e mantenha a origem documentada.'],analysis:['Análises','Cruze conexões e planeje a próxima camada de pesquisa.'],network:['Mapa de rede','Visualize relações presentes na captura mais recente disponível.'],activity:['Interações','Registre interações observadas, sem inferir vínculos automaticamente.'],settings:['Dados e configurações','Backup, restauração e informações de privacidade.']}[id];$('title').textContent=t[0];$('subtitle').textContent=t[1];render()}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===id));let t={home:['Visão geral','Organize evidências e descubra relações verificáveis.'],'research-ai':['Agente de pesquisa','Analise informações fornecidas com apoio do Gemini e mantenha dossiês privados.'],profiles:['Perfis','Contas incluídas na investigação.'],lists:['Listas importadas','Importe arquivos autorizados e mantenha a origem documentada.'],analysis:['Análises','Cruze conexões e planeje a próxima camada de pesquisa.'],network:['Mapa de rede','Visualize relações presentes na captura mais recente disponível.'],activity:['Interações','Registre interações observadas, sem inferir vínculos automaticamente.'],settings:['Dados e configurações','Backup, restauração e informações de privacidade.']}[id];$('title').textContent=t[0];$('subtitle').textContent=t[1];render()}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 $('topNewProfile').onclick=()=>{show('profiles');$('profileForm').classList.remove('hidden');$('pUser').focus();};
 $('globalSearchForm').onsubmit=e=>{e.preventDefault();show('profiles');$('profileSearch').value=$('globalSearch').value;renderProfiles();};
@@ -389,4 +464,93 @@ $('exportGexfCurrent').onclick=()=>exportGexf('current');$('exportGexfHistory').
 $('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.profiles)||!Array.isArray(x.relations)||!Array.isArray(x.lists)||!Array.isArray(x.activities)||!Array.isArray(x.queue)||x.profiles.some(p=>!p||typeof p.id!=='string'||!/^@[a-z0-9._]{1,30}$/i.test(p.handle||'')))throw Error('Backup inválido ou incompatível.');if(!confirm('Substituir os dados atuais pelo backup selecionado?'))return;db={...emptyDB(),...x};db.dataSources=(Array.isArray(db.dataSources)?db.dataSources:[]).filter(source=>source&&typeof source==='object').map(source=>({id:String(source.id||uid()),name:String(source.name||'Fonte sem nome'),type:String(source.type||'other'),url:safeHttpsUrl(source.url),basis:String(source.basis||'Não declarada'),notes:String(source.notes||''),createdAt:String(source.createdAt||'')}));persist();alert('Backup restaurado.')}catch(err){alert('Não foi possível restaurar: '+err.message)}e.target.value=''};
 $('reset').onclick=()=>{if(!confirm('Apagar permanentemente os dados locais deste NEXUS NOIR neste navegador? Exporte um backup antes, se necessário.'))return;db=emptyDB();persist()};
 $('aDate').value=new Date().toISOString().slice(0,10);$('listDate').value=new Date().toISOString().slice(0,10);$('topSection').textContent='OVERVIEW';render();if($('queueRoot')&&!$('queueRoot').value&&db.profiles.length)$('queueRoot').value=db.profiles[0].id;if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+
+// Supabase Auth + Gemini research workflow. The publishable key is designed for public clients;
+// row-level security remains the authority for private records. Never place service-role/Gemini keys here.
+const AI_SUPABASE_URL='https://pymmlihoqpgopxctvgav.supabase.co';
+const AI_SUPABASE_PUBLISHABLE_KEY='sb_publishable_ZNqDO6oQYeQRWHUeMco_Mw_FMIobvpN';
+const aiClient=window.supabase?.createClient
+ ? window.supabase.createClient(AI_SUPABASE_URL,AI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})
+ : null;
+let aiSession=null;
+const aiStatus=(id,message,type='')=>{const el=$(id);if(!el)return;el.textContent=message;el.className='ai-status'+(type?' '+type:'')};
+const aiSafe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function aiSetAuth(session){
+ aiSession=session||null;
+ $('aiSignedOut').classList.toggle('hidden',!!aiSession);
+ $('aiSignedIn').classList.toggle('hidden',!aiSession);
+ $('aiUserEmail').textContent=aiSession?.user?.email||'Conta autenticada';
+ $('aiEngineStatus').textContent=aiSession?'Gemini · conectado':'Gemini · requer login';
+ $('aiEngineStatus').className=aiSession?'tag':'tag warn';
+ if(aiSession){aiStatus('aiAuthStatus','Sessão ativa. Os dossiês ficam vinculados à sua conta.','success');setTimeout(()=>aiLoadHistory(),0);}
+ else {aiStatus('aiAuthStatus','Entre ou crie uma conta para usar o agente.');$('aiHistory').innerHTML='<div class="empty">Entre para consultar seu histórico privado.</div>';}
+}
+async function aiLoadHistory(){
+ if(!aiClient||!aiSession)return;
+ $('aiHistory').innerHTML='<div class="empty">Carregando histórico…</div>';
+ const {data,error}=await aiClient.from('research_cases').select('id,profile_handle,research_goal,created_at,analysis,model').order('created_at',{ascending:false}).limit(20);
+ if(error){$('aiHistory').innerHTML='<div class="empty">Não foi possível carregar o histórico. Verifique a configuração de acesso ao banco.</div>';console.error('NEXUS history error',error.message);return;}
+ $('aiHistory').innerHTML=data?.length?data.map(item=>'<div class="ai-history-item"><strong>'+aiSafe(item.profile_handle)+' · '+aiSafe(item.analysis?.fit||'sem classificação')+'</strong><span>'+aiSafe(new Date(item.created_at).toLocaleString('pt-BR'))+' · '+aiSafe(item.model||'Gemini')+'</span><span>'+aiSafe(item.research_goal)+'</span><button class="btn ghost" type="button" data-ai-case="'+aiSafe(item.id)+'">Ver análise</button></div>').join(''):'<div class="empty">Nenhum dossiê salvo ainda.</div>';
+ $('aiHistory').querySelectorAll('[data-ai-case]').forEach(button=>button.addEventListener('click',()=>aiShowSavedCase(data.find(x=>x.id===button.dataset.aiCase))));
+}
+function aiRenderAnalysis(analysis,caseInfo){
+ const fitLabels={high:'Alta correspondência',medium:'Correspondência parcial',low:'Baixa correspondência',insufficient:'Dados insuficientes'};
+ const list=(arr)=>Array.isArray(arr)&&arr.length?'<ul>'+arr.map(x=>'<li>'+aiSafe(typeof x==='string'?x:JSON.stringify(x))+'</li>').join('')+'</ul>':'<p>Não informado.</p>';
+ const evidence=Array.isArray(analysis.evidence)&&analysis.evidence.length?analysis.evidence.map(x=>'<div class="ai-evidence"><strong>Observação '+aiSafe(x.observation_index)+'</strong><p>'+aiSafe(x.observed_fact)+'</p><p>'+aiSafe(x.relevance)+' · Confiança: '+aiSafe(x.confidence)+'</p></div>').join(''):'<p>Nenhuma evidência específica foi associada.</p>';
+ $('aiResult').innerHTML='<div class="ai-result-block"><span class="ai-fit">'+aiSafe(fitLabels[analysis.fit]||analysis.fit||'Sem classificação')+'</span><h4 style="margin-top:9px">Resumo</h4><p>'+aiSafe(analysis.summary)+'</p><p style="margin-top:8px">Confiança: '+aiSafe(analysis.confidence)+'</p>'+(caseInfo?'<p style="margin-top:6px">Dossiê salvo: '+aiSafe(caseInfo.id)+'</p>':'')+'</div><div class="ai-result-block"><h4>Justificativas</h4>'+list(analysis.reasons)+'</div><div class="ai-result-block"><h4>Evidências relacionadas</h4>'+evidence+'</div><div class="ai-result-block"><h4>Correspondências exatas</h4>'+list(analysis.connection_matches)+'</div><div class="ai-result-block"><h4>Informações ausentes</h4>'+list(analysis.missing_information)+'</div><div class="ai-result-block"><h4>Próximos passos sugeridos</h4>'+list(analysis.suggested_next_steps)+'</div><div class="ai-result-block"><h4>Limitações</h4>'+list(analysis.limitations)+'</div>';
+}
+function aiShowSavedCase(item){if(item)aiRenderAnalysis(item.analysis||{},item);}
+async function aiAuthAction(kind){
+ if(!aiClient){aiStatus('aiAuthStatus','A biblioteca de autenticação não carregou. Atualize a página e tente novamente.','error');return;}
+ const email=$('aiEmail').value.trim(),password=$('aiPassword').value;
+ if(!email||password.length<8){aiStatus('aiAuthStatus','Informe um e-mail válido e uma senha com pelo menos 8 caracteres.','error');return;}
+ aiStatus('aiAuthStatus',kind==='signup'?'Criando conta…':'Entrando…');
+ const result=kind==='signup'
+  ? await aiClient.auth.signUp({email,password,options:{emailRedirectTo:window.location.href.split('#')[0]}})
+  : await aiClient.auth.signInWithPassword({email,password});
+ if(result.error){aiStatus('aiAuthStatus',result.error.message,'error');return;}
+ if(kind==='signup'&&!result.data.session){aiStatus('aiAuthStatus','Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre. Se o link não retornar ao NEXUS, será necessário liberar a URL do GitHub Pages nas configurações de Auth do Supabase.','success');return;}
+ aiSetAuth(result.data.session);
+}
+$('aiSignIn').onclick=()=>aiAuthAction('signin');
+$('aiSignUp').onclick=()=>aiAuthAction('signup');
+$('aiSignOut').onclick=async()=>{const {error}=await aiClient.auth.signOut();if(error)aiStatus('aiAuthStatus',error.message,'error');else aiSetAuth(null);};
+$('aiRefreshHistory').onclick=aiLoadHistory;
+$('aiResearchForm').onsubmit=async event=>{
+ event.preventDefault();
+ if(!aiClient||!aiSession){aiStatus('aiResearchStatus','Entre na sua conta antes de solicitar uma análise.','error');return;}
+ if(!$('aiConsent').checked){aiStatus('aiResearchStatus','Confirme a autorização para usar as informações fornecidas.','error');return;}
+ const handleValue=$('aiHandle').value.trim().replace(/^@+/,'').toLowerCase();
+ if(!/^[a-z0-9._]{1,30}$/.test(handleValue)){aiStatus('aiResearchStatus','Nome de usuário inválido.','error');return;}
+ const observations=[];
+ const observationText=$('aiObservations').value.trim();
+ if(observationText)observations.push({kind:'manual_note',text:observationText});
+ const knownHandles=$('aiKnownHandles').value.split(/[\s,;]+/).map(x=>x.trim().replace(/^@+/,'').toLowerCase()).filter(x=>/^[a-z0-9._]{1,30}$/.test(x));
+ const metrics={};
+ for(const [key,id] of [['followers','aiFollowers'],['following','aiFollowing']])if($(id).value!=='')metrics[key]=Number($(id).value);
+ const payload={
+  research_goal:$('aiGoal').value.trim(),
+  profile:{handle:handleValue,profile_url:$('aiProfileUrl').value.trim()||null,display_name:$('aiDisplayName').value.trim(),category:$('aiCategory').value.trim(),bio:$('aiBio').value.trim(),metrics},
+  observations,network_context:{known_handles:knownHandles},source_type:'manual_observation'
+ };
+ const button=$('aiAnalyze');button.disabled=true;button.textContent='Analisando…';aiStatus('aiResearchStatus','Enviando observações ao Gemini com segurança…');
+ $('aiResult').innerHTML='<div class="empty">Análise em andamento…</div>';
+ try{
+  const {data,error}=await aiClient.functions.invoke('analyze-profile',{body:payload});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  if(!data?.analysis)throw new Error('O serviço não retornou uma análise válida.');
+  aiRenderAnalysis(data.analysis,data.case);
+  aiStatus('aiResearchStatus','Análise concluída e dossiê salvo no seu histórico.','success');
+  await aiLoadHistory();
+ }catch(error){
+  console.error('NEXUS Gemini analysis error',error);
+  const msg=String(error?.message||'Falha na análise.');
+  aiStatus('aiResearchStatus',msg.includes('Failed to fetch')?'Não foi possível conectar. Verifique a conexão e as configurações de CORS.':msg,'error');
+  $('aiResult').innerHTML='<div class="empty">A análise não foi concluída. Seus dados do NEXUS local não foram alterados.</div>';
+ }finally{button.disabled=false;button.textContent='Analisar com Gemini';}
+};
+if(aiClient){aiClient.auth.getSession().then(({data})=>aiSetAuth(data.session));aiClient.auth.onAuthStateChange((_event,session)=>aiSetAuth(session));}
+else {aiStatus('aiAuthStatus','Não foi possível carregar o cliente Supabase.','error');}
+
 </script></body></html>

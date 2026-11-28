@@ -1,0 +1,21 @@
+name: Validate NEXUS NOIR
+
+on:
+  push:
+    branches: [nexus-noir-v3-ai-foundation]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate HTML references and inline JavaScript syntax
+        run: node scripts/validate-static.mjs
