@@ -15,7 +15,7 @@ assert.match(html, /id="research-ai"/, 'AI research view must exist');
 assert.match(html, /data-v="research-ai"/, 'AI research navigation item must exist');
 assert.match(html, /functions\.invoke\('analyze-profile'/, 'Frontend must invoke the protected Edge Function');
 assert.match(html, /const KEY='nexus-noir-v2'/, 'Existing local data key must remain unchanged');
-assert.match(html, /@supabase\/supabase-js@2\.119\.2/, 'Supabase JS dependency must be pinned');
+assert.match(html, /@supabase\/supabase-js@2\.95\.0/, 'Supabase JS dependency must be pinned');
 assert.doesNotMatch(html, /GEMINI_API_KEY|OPENAI_API_KEY|sb_secret_/, 'No server secrets may appear in the public frontend');
 
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
