@@ -41,7 +41,7 @@ A interface pública ainda não está conectada nesta etapa. Quando o projeto Su
 - Sem JWT: resposta 401.
 - JWT expirado: resposta 401.
 - URL fora de instagram.com: rejeição.
-- Texto acima do limite: rejeição.
+- Texto acima dos limites por campo ou solicitação acima de 50 KB: rejeição.
 - Sem conteúdo observado: rejeição.
 - 13ª análise em uma hora: resposta 429; o contador usa operação atômica no banco.
 - Usuário A não consegue ler os dossiês do usuário B (RLS).
