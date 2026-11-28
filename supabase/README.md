@@ -12,18 +12,18 @@ A migration cria os dossiês com Row Level Security (RLS), políticas por usuár
 
 Em **Project Settings → Edge Functions → Secrets**, configure:
 
-- OPENAI_API_KEY: chave da API da OpenAI.
-- OPENAI_MODEL: opcional; modelo Responses API com suporte a Structured Outputs. O padrão do código é gpt-6.2-astra.
+- GEMINI_API_KEY: chave da Gemini API.
+- GEMINI_MODEL: opcional; modelo Gemini compatível com saída estruturada. O padrão do código é gemini-2.5-flash-lite.
 
-Não coloque esses valores no GitHub nem no JavaScript do site. Não compartilhe a chave da OpenAI nem a chave service_role.
+Não coloque esses valores no GitHub nem no JavaScript do site. Não compartilhe a chave do Gemini nem a chave service_role.
 
 ## 3. Implantação
 
 Com Supabase CLI instalado e autenticado:
 
     supabase link --project-ref SEU_PROJECT_REF
-    supabase secrets set OPENAI_API_KEY=sua_chave
-    supabase secrets set OPENAI_MODEL=gpt-6.2-astra
+    supabase secrets set GEMINI_API_KEY=SUA_CHAVE_GEMINI
+    supabase secrets set GEMINI_MODEL=gemini-2.5-flash-lite
     supabase functions deploy analyze-profile
 
 O valor real da chave deve ser digitado localmente no terminal ou inserido no painel do Supabase, nunca commitado.
