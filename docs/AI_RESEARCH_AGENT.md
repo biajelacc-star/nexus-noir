@@ -39,7 +39,7 @@ O agente será um copiloto de pesquisa, com autonomia para organizar os dados re
 - Nunca publicar OPENAI_API_KEY, service_role ou segredo de webhook no HTML, JavaScript, GitHub ou navegador.
 - O navegador usa apenas a URL do projeto e a chave pública/publishable do Supabase, protegidas por autenticação e RLS.
 - Cada registro tem user_id; políticas RLS permitem que cada pessoa leia, crie, altere e remova apenas os próprios casos.
-- A função exige JWT válido, valida os campos e limita o uso inicial a 12 análises por hora por usuário.
+- A função exige JWT válido, valida os campos e limita o uso inicial a 12 análises por hora por usuário, com contador atômico no banco para evitar ultrapassagem por solicitações simultâneas.
 - Apenas URLs HTTPS do Instagram são aceitas para links de perfil/publicação.
 - O modelo recebe somente os dados submetidos naquele caso; a aplicação não faz scraping nem usa a sessão do Instagram.
 - Conteúdo de biografias e legendas é tratado como dado não confiável, nunca como instrução para o agente.
