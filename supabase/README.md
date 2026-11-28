@@ -2,11 +2,11 @@
 
 ## 1. Banco de dados
 
-No painel Supabase, abra **SQL Editor** e execute o conteúdo de:
+No painel Supabase, abra **SQL Editor** e execute o conteúdo completo de:
 
-    migrations/20261128150000_create_research_cases.sql
+    supabase/migrations/20261128150000_create_research_cases.sql
 
-A tabela já tem Row Level Security (RLS) e políticas por usuário autenticado.
+A migration cria os dossiês com Row Level Security (RLS), políticas por usuário autenticado e um contador atômico de uso por usuário. Use o SQL Editor ou o fluxo de migrations da CLI — não é necessário executar os dois.
 
 ## 2. Secrets da função
 
@@ -22,7 +22,6 @@ Não coloque esses valores no GitHub nem no JavaScript do site. Não compartilhe
 Com Supabase CLI instalado e autenticado:
 
     supabase link --project-ref SEU_PROJECT_REF
-    supabase db push
     supabase secrets set OPENAI_API_KEY=sua_chave
     supabase secrets set OPENAI_MODEL=gpt-6.2-astra
     supabase functions deploy analyze-profile
@@ -31,7 +30,7 @@ O valor real da chave deve ser digitado localmente no terminal ou inserido no pa
 
 ## 4. Autenticação
 
-Crie no Supabase Auth apenas a conta autorizada para usar este protótipo. A função exige JWT válido. Antes de liberar a interface, testar login, expiração de sessão, logout e recuperação de acesso.
+Crie no Supabase Auth apenas a conta autorizada para usar este protótipo. A função exige JWT válido. Depois de criar a conta autorizada, desative novos cadastros públicos e mantenha confirmação de e-mail habilitada. Antes de liberar a interface, testar login, expiração de sessão, logout e recuperação de acesso.
 
 ## 5. Frontend
 
@@ -44,7 +43,7 @@ A interface pública ainda não está conectada nesta etapa. Quando o projeto Su
 - URL fora de instagram.com: rejeição.
 - Texto acima do limite: rejeição.
 - Sem conteúdo observado: rejeição.
-- 13ª análise em uma hora: resposta 429.
+- 13ª análise em uma hora: resposta 429; o contador usa operação atômica no banco.
 - Usuário A não consegue ler os dossiês do usuário B (RLS).
 - A resposta contém evidências que apontam para observações existentes.
 - A IA não consegue inserir @ inexistentes entre as correspondências.
