@@ -19,3 +19,10 @@
 - Capturas parciais não permitem concluir que uma relação deixou de existir.
 
 Esta entrega foi verificada por inspeção estrutural, sintaxe JavaScript e testes funcionais locais das operações de reclassificação/exclusão. Ainda precisa de teste visual real no Safari/iPad após a publicação.
+
+
+## Em preparação — NEXUS NOIR 3.0
+
+A fundação do agente de pesquisa com IA está em revisão na pull request #2. Ela ainda não está ativa no GitHub Pages e não altera a versão estável 2.9.
+
+Consulte **docs/AI_RESEARCH_AGENT.md** para a arquitetura, o escopo do MVP e as regras de segurança. A configuração do backend está documentada em **supabase/README.md**.
