@@ -1,24 +1,21 @@
-# NEXUS NOIR 2.8 — UI Reconstruction
+# NEXUS NOIR — versão 2.9
 
-## O que mudou
-- Reconstrução da estrutura do dashboard inicial em módulos de produto: resumo, métricas, visualização central, descobertas, alterações e ações rápidas.
-- Sidebar com navegação agrupada e ícones SVG de traço consistente (sem mistura de emojis e glifos).
-- Topbar com contexto da seção, busca funcional por perfis e ação rápida para criar perfil.
-- Sistema de componentes unificado para cartões, métricas, formulários, estados vazios, tabelas, gráficos e alertas.
-- Layouts de duas colunas nas telas de análise e dados, com adaptação para iPad e dispositivos menores.
-- Vermelho vinho mantido como identidade; superfície clara e área de rede escura para contraste.
+## Atualização
+1. Faça backup em **Dados e configurações → Exportar backup** antes de atualizar.
+2. As alterações desta versão estão isoladas na branch `nexus-noir-v2-9`.
+3. Revise o diff e os testes antes de abrir/mesclar um Pull Request para `main`.
+4. Só depois da mesclagem, aguarde o GitHub Pages concluir o deploy.
+5. No iPad, feche a aba do NEXUS e abra novamente. Se a versão antiga continuar aparecendo, recarregue o site; o service worker foi atualizado para a versão 2.9.
 
-## Compatibilidade e segurança
-- Chave `localStorage` `nexus-noir-v2` mantida.
-- Estrutura de dados da 2.5 mantida sem migração destrutiva.
-- IDs consumidos pelo JavaScript foram preservados.
-- Importação CSV/JSON/TXT, cruzamentos, histórico, interações, mapa Sigma/SVG, GEXF, backup e restauração preservados.
+## Novidades
+- A importação exige seleção explícita entre **Seguidores** e **Seguindo**; não há mais classificação silenciosa padrão.
+- O histórico permite corrigir a classificação de uma captura e reconstruir as setas das relações.
+- Cada captura pode ser excluída individualmente; relações sustentadas por outras capturas permanecem.
+- A base local existente usa a mesma chave `nexus-noir-v2`; a atualização não apaga perfis, listas, atividades ou configurações.
 
-## Publicação
-1. Exporte backup JSON em Dados antes da atualização.
-2. Extraia o ZIP.
-3. Envie os sete arquivos para a raiz `/` da branch `main`, substituindo os arquivos correspondentes.
-4. Aguarde o GitHub Pages concluir o deploy.
-5. Abra uma aba privada para conferir a nova interface.
+## Limites
+- Os dados permanecem no armazenamento local do navegador/dispositivo.
+- Reclassificação corrige a direção com base no arquivo original já importado; não valida o conteúdo no Instagram.
+- Capturas parciais não permitem concluir que uma relação deixou de existir.
 
-Esta entrega foi verificada por inspeção estrutural e testes estáticos. Ainda precisa de teste visual real no Safari/iPad após a publicação.
+Esta entrega foi verificada por inspeção estrutural, sintaxe JavaScript e testes funcionais locais das operações de reclassificação/exclusão. Ainda precisa de teste visual real no Safari/iPad após a publicação.
