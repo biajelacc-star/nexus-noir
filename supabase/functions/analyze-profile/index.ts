@@ -249,7 +249,7 @@ Deno.serve(async (request) => {
       return json({ error: "Não foi possível verificar o limite de análises." }, 500, origin);
     }
     if (requestCount > 12) {
-      return json({ error: "Limite temporário atingido: até 12 análises por hora nesta versão." }, 429, origin);
+      return json({ error: "Limite temporário atingido: até 12 tentativas de análise por hora nesta versão." }, 429, origin);
     }
 
     const promptData = {
