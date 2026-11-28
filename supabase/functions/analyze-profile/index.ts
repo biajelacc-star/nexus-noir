@@ -175,21 +175,20 @@ function validatePayload(body: unknown) {
   };
 }
 
-function getOutputText(payload: Record<string, unknown>): string {
-  const output = Array.isArray(payload.output) ? payload.output : [];
-  const parts: string[] = [];
-  for (const item of output) {
-    if (!isRecord(item) || item.type !== "message" || !Array.isArray(item.content)) continue;
-    for (const content of item.content) {
-      if (isRecord(content) && content.type === "output_text" && typeof content.text === "string") {
-        parts.push(content.text);
-      }
-      if (isRecord(content) && content.type === "refusal") {
-        throw new Error("A solicitação não pôde ser analisada.");
-      }
-    }
+function getGeminiOutputText(payload: Record<string, unknown>): string {
+  const candidates = Array.isArray(payload.candidates) ? payload.candidates : [];
+  const candidate = candidates[0];
+  if (!isRecord(candidate)) throw new Error("A IA não retornou uma resposta.");
+  const content = isRecord(candidate.content) ? candidate.content : {};
+  const parts = Array.isArray(content.parts) ? content.parts : [];
+  const textParts = parts
+    .filter((part) => isRecord(part) && typeof part.text === "string")
+    .map((part) => String((part as Record<string, unknown>).text));
+  if (textParts.length === 0) throw new Error("A IA não retornou conteúdo estruturado.");
+  if (candidate.finishReason && candidate.finishReason !== "STOP") {
+    throw new Error("A análise foi interrompida antes de terminar.");
   }
-  return parts.join("\n");
+  return textParts.join("\n");
 }
 
 Deno.serve(async (request) => {
@@ -206,10 +205,10 @@ Deno.serve(async (request) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
-  const openAiKey = Deno.env.get("OPENAI_API_KEY");
-  const model = Deno.env.get("OPENAI_MODEL") ?? "gpt-6.2-astra";
+  const geminiKey = Deno.env.get("GEMINI_API_KEY");
+  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash-lite";
 
-  if (!supabaseUrl || !supabaseAnonKey || !openAiKey) {
+  if (!supabaseUrl || !supabaseAnonKey || !geminiKey) {
     return json({ error: "A função ainda não está configurada no Supabase." }, 503, origin);
   }
 
@@ -281,45 +280,44 @@ Deno.serve(async (request) => {
       "Responda em português brasileiro, de forma objetiva, com justificativas verificáveis.",
     ].join(" ");
 
-    const aiResponse = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + openAiKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model,
-        store: false,
-        max_output_tokens: 1800,
-        input: [
-          { role: "system", content: systemInstructions },
-          { role: "user", content: JSON.stringify(promptData) },
-        ],
-        text: {
-          format: {
-            type: "json_schema",
-            name: "nexus_profile_research",
-            strict: true,
-            schema: analysisSchema,
-          },
+    const aiResponse = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": geminiKey,
+          "Content-Type": "application/json",
         },
-      }),
-      signal: AbortSignal.timeout(45000),
-    });
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemInstructions }],
+          },
+          contents: [{
+            role: "user",
+            parts: [{ text: JSON.stringify(promptData) }],
+          }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseJsonSchema: analysisSchema,
+            temperature: 0.2,
+            maxOutputTokens: 1800,
+          },
+        }),
+        signal: AbortSignal.timeout(45000),
+      },
+    );
 
     const aiPayload = await aiResponse.json().catch(() => ({}));
     if (!aiResponse.ok) {
-      console.error("OpenAI API error:", aiResponse.status, aiPayload?.error?.type ?? "unknown");
-      return json({ error: "O serviço de análise não respondeu corretamente. Verifique o modelo e a configuração da API." }, 502, origin);
-    }
-    if (aiPayload.status !== "completed") {
-      return json({ error: "A análise não foi concluída. Tente novamente com menos informações." }, 502, origin);
+      console.error("Gemini API error:", aiResponse.status, aiPayload?.error?.status ?? "unknown");
+      return json({ error: "O serviço Gemini não respondeu corretamente. Verifique a chave e o modelo configurados." }, 502, origin);
     }
 
     let analysis;
     try {
-      const outputText = getOutputText(aiPayload);
+      const outputText = getGeminiOutputText(aiPayload);
       analysis = JSON.parse(outputText);
+      if (!isRecord(analysis)) throw new Error("Invalid analysis object");
     } catch {
       return json({ error: "A IA não devolveu uma análise estruturada válida." }, 502, origin);
     }
