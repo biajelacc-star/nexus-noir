@@ -226,7 +226,11 @@ Deno.serve(async (request) => {
 
     let body: unknown;
     try {
-      body = await request.json();
+      const rawBody = await request.text();
+      if (new TextEncoder().encode(rawBody).byteLength > 50000) {
+        return json({ error: "A solicitação ultrapassa o limite de 50 KB desta versão." }, 413, origin);
+      }
+      body = JSON.parse(rawBody);
     } catch {
       return json({ error: "O corpo da solicitação precisa ser JSON válido." }, 400, origin);
     }
