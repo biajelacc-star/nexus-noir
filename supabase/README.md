@@ -30,7 +30,7 @@ O valor real da chave deve ser digitado localmente no terminal ou inserido no pa
 
 ## 4. Autenticação
 
-Crie no Supabase Auth apenas a conta autorizada para usar este protótipo. A função exige JWT válido. Depois de criar a conta autorizada, desative novos cadastros públicos e mantenha confirmação de e-mail habilitada. Antes de liberar a interface, testar login, expiração de sessão, logout e recuperação de acesso.
+Crie no Supabase Auth apenas a conta autorizada para usar este protótipo. A função exige JWT válido. Depois de criar a conta autorizada e confirmar o e-mail, desative novos cadastros públicos em **Authentication → Settings → Allow new users to sign up**. Mantenha confirmação de e-mail habilitada. O botão de cadastro na interface serve somente para o primeiro cadastro; depois, use apenas login. Antes de liberar a interface, testar login, expiração de sessão, logout e recuperação de acesso.
 
 ## 5. Frontend
 
