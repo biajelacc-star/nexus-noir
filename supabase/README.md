@@ -43,7 +43,7 @@ A interface pública ainda não está conectada nesta etapa. Quando o projeto Su
 - URL fora de instagram.com: rejeição.
 - Texto acima dos limites por campo ou solicitação acima de 50 KB: rejeição.
 - Sem conteúdo observado: rejeição.
-- 13ª análise em uma hora: resposta 429; o contador usa operação atômica no banco.
+- 13ª tentativa em uma hora: resposta 429; o contador usa operação atômica no banco.
 - Usuário A não consegue ler os dossiês do usuário B (RLS).
 - A resposta contém evidências que apontam para observações existentes.
 - A IA não consegue inserir @ inexistentes entre as correspondências.
